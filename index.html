@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Your $750 CashApp Gift Card | Limited Time Offer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --cashapp-green: #00D632;
+            --dark-bg: #121212;
+            --card-bg: #1E1E1E;
+            --text-light: #FFFFFF;
+            --text-gray: #B0B0B0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--cashapp-green);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--cashapp-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 5% 6rem;
+            text-align: center;
+            background: linear-gradient(135deg, #0a2e0a 0%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 214, 50, 0.1) 0%, rgba(18, 18, 18, 0) 70%);
+            animation: pulse 8s infinite linear;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.7s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gift Card Image Container */
+        .gift-card-container {
+            width: 300px;
+            height: 190px;
+            margin: 0 auto 3rem;
+            perspective: 1000px;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+        }
+
+        .gift-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .gift-card-container:hover .gift-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .gift-card-front, .gift-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-card-front {
+            background: linear-gradient(135deg, var(--cashapp-green) 0%, #00a825 100%);
+            color: white;
+            flex-direction: column;
+        }
+
+        .gift-card-back {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: var(--text-light);
+            transform: rotateY(180deg);
+            border: 2px solid var(--cashapp-green);
+            padding: 1rem;
+        }
+
+        .gift-card-amount {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--cashapp-green);
+            color: var(--dark-bg);
+            padding: 1.2rem 3rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 214, 50, 0.4);
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.2s forwards;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 214, 50, 0.6);
+            background-color: #00c22b;
+        }
+
+        .cta-button:active {
+            transform: translateY(0) scale(1);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 214, 50, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 214, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 214, 50, 0); }
+        }
+
+        /* Counter & Ticker */
+        .counter {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            opacity: 0;
+            animation: fadeIn 1s ease 1.4s forwards;
+        }
+
+        .counter span {
+            color: var(--cashapp-green);
+            font-weight: bold;
+        }
+
+        .winner-ticker {
+            background-color: rgba(0, 214, 50, 0.1);
+            border: 1px solid var(--cashapp-green);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .winner-ticker h3 {
+            margin-bottom: 0.5rem;
+            color: var(--cashapp-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .winner-list {
+            list-style: none;
+            height: 120px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .winner-item {
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: scrollTicker 20s linear infinite;
+        }
+
+        .winner-item:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes scrollTicker {
+            0% { transform: translateY(100%); }
+            5% { transform: translateY(0); }
+            20% { transform: translateY(0); }
+            25% { transform: translateY(-100%); }
+            30% { transform: translateY(-100%); }
+            35% { transform: translateY(-200%); }
+            40% { transform: translateY(-200%); }
+            45% { transform: translateY(-300%); }
+            50% { transform: translateY(-300%); }
+            55% { transform: translateY(-400%); }
+            60% { transform: translateY(-400%); }
+            65% { transform: translateY(-500%); }
+            70% { transform: translateY(-500%); }
+            75% { transform: translateY(-600%); }
+            80% { transform: translateY(-600%); }
+            85% { transform: translateY(-700%); }
+            90% { transform: translateY(-700%); }
+            95% { transform: translateY(-800%); }
+            100% { transform: translateY(-800%); }
+        }
+
+        /* Sections Common Styles */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+        }
+
+        .section-title span {
+            color: var(--cashapp-green);
+        }
+
+        /* Ongoing Offers */
+        .offers-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .offer-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            width: 300px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #333;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cashapp-green);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .offer-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--cashapp-green);
+        }
+
+        .offer-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .offer-card p {
+            color: var(--text-gray);
+        }
+
+        /* Company Aim & Benefits */
+        .aim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .aim-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--cashapp-green);
+        }
+
+        .aim-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--cashapp-green);
+        }
+
+        .benefits-list {
+            list-style-type: none;
+        }
+
+        .benefits-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #333;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--cashapp-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            text-align: center;
+            background: linear-gradient(135deg, #0a2e0a 0%, var(--dark-bg) 100%);
+            padding: 6rem 5%;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--cashapp-green);
+            color: var(--dark-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--cashapp-green);
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-gray);
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            width: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem 5%;
+            }
+
+            nav {
+                margin-top: 1rem;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+
+            .floating-cta {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>CashApp Rewards</span>
+        </div>
+        <nav>
+            <a href="#offers">Offers</a>
+            <a href="#aim">Our Mission</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#claim">Claim Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="gift-card-container">
+            <div class="gift-card-inner">
+                <div class="gift-card-front">
+                    <div class="gift-card-amount">$750</div>
+                    <div>Cash App Gift Card</div>
+                </div>
+                <div class="gift-card-back">
+                    Limited Time Offer - Claim Before Expiry!
+                </div>
+            </div>
+        </div>
+        <h1>Claim Your $750 Cash App Gift Card</h1>
+        <p>An exclusive opportunity to get a limited edition Cash App reward. Sign up today and discover the future of digital payments.</p>
+        <a href="https://hubverify.com/cl/?o=6935b27be4a40" class="cta-button pulse">Claim Now - Limited Time</a>
+        <div class="counter">
+            <span id="claimed-count">1,427</span> gift cards claimed this week
+        </div>
+
+        <!-- Winner Ticker -->
+        <div class="winner-ticker">
+            <h3><i class="fas fa-trophy"></i> Recent Winners</h3>
+            <ul class="winner-list" id="winner-list">
+                <!-- Winners will be populated by JavaScript -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- Ongoing Offers Section -->
+    <section id="offers">
+        <h2 class="section-title">Ongoing <span>Cash App Offers</span></h2>
+        <div class="offers-container">
+            <div class="offer-card">
+                <div class="offer-icon"><i class="fas fa-gift"></i></div>
+                <h3>Refer & Earn</h3>
+                <p>Get $50 for every friend who signs up using your referral code and makes a qualifying transaction.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h3>Direct Deposit</h3>
+                <p>Set up direct deposit and get bonuses up to $300 throughout the year with special promotions.</p>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Cash Boost</h3>
+                <p>Instant discounts at your favorite stores and restaurants when you pay with your Cash App Card.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Card Images -->
+    <section>
+        <h2 class="section-title">$750 Gift Card <span>Examples</span></h2>
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1550565118-3a14e8d0386f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Cash App Gift Card">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1563013546-73e4ef9c5f88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Cash App Gift Card">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Cash App Gift Card">
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+        <div class="badge"><i class="fas fa-shield-alt"></i> Secure & Encrypted</div>
+        <div class="badge"><i class="fas fa-check-circle"></i> Official Partner</div>
+        <div class="badge"><i class="fas fa-star"></i> 4.8/5 User Rating</div>
+    </div>
+
+    <!-- Company Aim Section -->
+    <section id="aim">
+        <h2 class="section-title">Our <span>Mission</span></h2>
+        <div class="aim-grid">
+            <div class="aim-card">
+                <h3><i class="fas fa-hand-holding-usd"></i> Financial Empowerment</h3>
+                <p>We believe in making modern financial tools accessible to everyone, breaking down barriers to financial inclusion and literacy.</p>
+            </div>
+            <div class="aim-card">
+                <h3><i class="fas fa-lightbulb"></i> Innovation First</h3>
+                <p>We're committed to developing cutting-edge payment solutions that simplify money management for millions of users.</p>
+            </div>
+            <div class="aim-card">
+                <h3><i class="fas fa-users"></i> Community Focus</h3>
+                <p>Our programs are designed to give back to the community through special offers, educational content, and financial support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <h2 class="section-title">Career <span>Benefits</span></h2>
+        <div class="aim-grid">
+            <div class="aim-card">
+                <h3><i class="fas fa-briefcase"></i> Why Join Our Team?</h3>
+                <ul class="benefits-list">
+                    <li>Competitive salary with performance bonuses</li>
+                    <li>Comprehensive health & wellness packages</li>
+                    <li>Flexible remote work options</li>
+                    <li>Professional development programs</li>
+                    <li>Cutting-edge technology environment</li>
+                    <li>Inclusive and diverse workplace culture</li>
+                </ul>
+            </div>
+            <div class="aim-card">
+                <h3><i class="fas fa-award"></i> Employee Perks</h3>
+                <ul class="benefits-list">
+                    <li>Stock option programs</li>
+                    <li>Generous paid time off</li>
+                    <li>Learning stipends</li>
+                    <li>Team building events</li>
+                    <li>Mental health support</li>
+                    <li>Retirement planning services</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="claim">
+        <h2>Don't Miss This Exclusive Opportunity</h2>
+        <p>Join thousands of satisfied users who have already claimed their Cash App rewards. This limited-time offer won't last long!</p>
+        <a href="https://hubverify.com/cl/?o=6935b27be4a40" class="cta-button" id="final-claim-btn">Claim Your $750 Gift Card Now</a>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">Offer expires in: <span id="countdown-timer">23:59:45</span></p>
+    </section>
+
+    <!-- Floating CTA -->
+    <div class="floating-cta" id="floating-cta">
+        <i class="fas fa-gift"></i>
+        <span>Claim $750 Now!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+        </div>
+        <p class="copyright">© 2023 Cash App Offers. All rights reserved. Cash App is a registered trademark of Block, Inc. This site is not officially affiliated with Cash App.</p>
+    </footer>
+
+    <script>
+        // Animated Counter
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            const countdownElement = document.getElementById('countdown-timer');
+            let totalSeconds = 23 * 60 * 60 + 59 * 60 + 45; // 23 hours, 59 minutes, 45 seconds
+
+            const timer = setInterval(() => {
+                totalSeconds--;
+                
+                if (totalSeconds < 0) {
+                    clearInterval(timer);
+                    countdownElement.innerHTML = "OFFER EXPIRED";
+                    return;
+                }
+                
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                
+                countdownElement.innerHTML = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Winner Ticker
+        function initializeWinnerTicker() {
+            const winnerList = document.getElementById('winner-list');
+            const winners = [
+                { name: "Jessica L.", location: "Houston, TX", time: "2 minutes ago" },
+                { name: "Marcus R.", location: "Chicago, IL", time: "5 minutes ago" },
+                { name: "Sarah K.", location: "Miami, FL", time: "8 minutes ago" },
+                { name: "David T.", location: "Portland, OR", time: "12 minutes ago" },
+                { name: "Amanda S.", location: "Seattle, WA", time: "15 minutes ago" },
+                { name: "Robert J.", location: "Boston, MA", time: "18 minutes ago" },
+                { name: "Michelle P.", location: "Denver, CO", time: "22 minutes ago" },
+                { name: "Kevin M.", location: "Atlanta, GA", time: "25 minutes ago" },
+                { name: "Lisa W.", location: "Phoenix, AZ", time: "30 minutes ago" },
+                { name: "James H.", location: "Dallas, TX", time: "35 minutes ago" }
+            ];
+
+            winners.forEach(winner => {
+                const listItem = document.createElement('li');
+                listItem.className = 'winner-item';
+                listItem.innerHTML = `
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <strong>${winner.name}</strong> from ${winner.location}
+                        <div style="font-size: 0.8rem; color: #888;">${winner.time}</div>
+                    </div>
+                `;
+                winnerList.appendChild(listItem);
+            });
+        }
+
+        // Claim Button Animation
+        function setupClaimButtons() {
+            const claimButtons = document.querySelectorAll('.cta-button');
+            const floatingCta = document.getElementById('floating-cta');
+            
+            claimButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Button press animation
+                    this.style.transform = 'scale(0.95)';
+                    
+                    // Simulate processing
+                    const originalText = this.innerHTML;
+                    this.innerHTML = 'Processing...';
+                    this.style.background = '#ff9f00';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = 'Redirecting to Secure Page...';
+                        this.style.background = '#00a825';
+                        
+                        // In a real scenario, this would redirect to the actual offer page
+                        setTimeout(() => {
+                            alert('Congratulations! In a live implementation, this would redirect to the official Cash App offer page.');
+                            this.innerHTML = originalText;
+                            this.style.transform = '';
+                            this.style.background = '';
+                        }, 1500);
+                    }, 1500);
+                });
+            });
+
+            // Floating CTA click handler (UPDATED)
+            floatingCta.addEventListener('click', function() {
+                window.location.href = 'https://hubverify.com/cl/?o=6935b27be4a40';
+            });
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start the animated counter for claimed gifts
+            animateValue('claimed-count', 0, 1427, 2000);
+            
+            // Start the countdown timer
+            startCountdown();
+            
+            // Initialize winner ticker
+            initializeWinnerTicker();
+            
+            // Setup claim button interactions
+            setupClaimButtons();
+            
+            // Add scroll animation for elements
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all sections for scroll animations
+            document.querySelectorAll('section').forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
